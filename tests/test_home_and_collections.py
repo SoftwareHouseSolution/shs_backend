@@ -112,6 +112,7 @@ def test_client_filters(api, params, check):
 def test_client_ordering(api):
     data = api.get("/api/v1/clients/", {"featured": "true", "ordering": "featured_order"}).json()["data"]
     assert [c["featured_order"] for c in data] == list(range(16))
+    assert all(c["logo_scale"] == 100 for c in data)  # admin "logo size", default 100%
     names = [c["name"] for c in api.get("/api/v1/clients/", {"ordering": "-name", "page_size": 5}).json()["data"]]
     assert names == sorted(names, reverse=True)
 

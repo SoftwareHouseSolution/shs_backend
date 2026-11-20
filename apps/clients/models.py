@@ -91,6 +91,12 @@ class Client(PublishableModel, TimeStampedModel):
         BusinessType, related_name="clients", blank=True, verbose_name=_("business types")
     )
     logo = models.FileField(_("logo"), upload_to=UploadTo("clients"), validators=logo_validators)
+    logo_scale = models.PositiveSmallIntegerField(
+        _("logo size (%)"),
+        default=100,
+        validators=[MinValueValidator(50), MaxValueValidator(200)],
+        help_text=_("100 = normal. Raise it for a logo that looks small, lower it for one that looks big (50-200)."),
+    )
 
     # Placement on the site
     home_highlight_order = models.PositiveSmallIntegerField(

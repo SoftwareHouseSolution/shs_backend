@@ -32,7 +32,7 @@ class ClientSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Client
-        fields = ["slug", "name", "location", "region", "sector", "business_types", "logo", "featured_order"]
+        fields = ["slug", "name", "location", "region", "sector", "business_types", "logo", "logo_scale", "featured_order"]
 
 
 class ClientLogoSerializer(serializers.ModelSerializer):
@@ -42,7 +42,7 @@ class ClientLogoSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Client
-        fields = ["slug", "name", "logo"]
+        fields = ["slug", "name", "logo", "logo_scale"]
 
 
 class TaxonomySerializer(serializers.Serializer):
