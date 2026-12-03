@@ -418,10 +418,11 @@ UNFOLD = {
                     },
                     {
                         "title": _("QR leads"),
-                        "icon": "qr_code_2",
+                        "icon": "contact_phone",
                         "link": reverse_lazy("admin:enquiries_phonelead_changelist"),
                         "badge": "apps.enquiries.admin.new_lead_badge",
                     },
+                    {"title": _("QR code"), "icon": "qr_code_2", "link": reverse_lazy("admin-qr-code")},
                     {
                         "title": _("Client reviews"),
                         "icon": "reviews",

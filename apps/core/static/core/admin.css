@@ -1878,3 +1878,70 @@ html.dark a.swh-strip__item:hover,
 html.dark a.swh-share:hover {
   background: rgb(255 255 255 / 0.03);
 }
+
+/* Admin → Inbox → QR code (templates/admin/enquiries/qr_code.html) */
+.swh-qr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .swh-qr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.swh-qr__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.swh-qr__preview img {
+  width: min(100%, 320px);
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+.swh-qr__url {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-base-500);
+  word-break: break-all;
+  text-align: center;
+}
+.swh-qr__side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.swh-qr__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+.swh-qr__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.swh-qr__form select,
+.swh-qr__form input {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-base-200);
+  border-radius: 8px;
+  background: var(--swh-surface);
+  color: inherit;
+  font-size: 14px;
+}
+html.dark .swh-qr__form select,
+html.dark .swh-qr__form input {
+  border-color: var(--color-base-700);
+}
+.swh-qr__tip {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+}

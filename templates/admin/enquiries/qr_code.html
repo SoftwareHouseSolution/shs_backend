@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{# Admin → Inbox → QR code. View: apps.enquiries.admin_views; the code: apps.enquiries.qr. #}
+
+{% block content %}
+    <div class="swh-dash">
+        <section class="swh-card swh-toolbar">
+            <div class="swh-toolbar__head">
+                <div>
+                    <h1 class="swh-toolbar__title">{% trans "QR code" %}</h1>
+                    <p class="swh-card__sub">{% trans "Print it or share it: whoever scans it leaves a phone number, which appears under QR leads, and then sees the company profile." %}</p>
+                </div>
+                <a class="swh-btn-outline" href="{{ leads_url }}"><span class="material-symbols-outlined">contact_phone</span>{% trans "QR leads" %}</a>
+            </div>
+        </section>
+
+        <div class="swh-qr">
+            <section class="swh-card swh-qr__preview">
+                <img src="{{ preview }}" alt="{% trans 'QR code' %}" width="320" height="320">
+                <p class="swh-qr__url" dir="ltr">{{ url }}</p>
+            </section>
+
+            <div class="swh-qr__side">
+                <form class="swh-card swh-qr__form" method="get">
+                    <label>
+                        <span class="swh-section-label">{% trans "Page language" %}</span>
+                        <select name="lang">
+                            {% for code, name in languages %}<option value="{{ code }}"{% if code == lang %} selected{% endif %}>{{ name }}</option>{% endfor %}
+                        </select>
+                    </label>
+                    <label>
+                        <span class="swh-section-label">{% trans "Source" %}</span>
+                        <input name="src" value="{{ src }}" dir="ltr" maxlength="60" pattern="[A-Za-z0-9_.\-]+">
+                        <small class="swh-muted">{% trans "A different name for each print run (qr-card, qr-booth…) shows in QR leads which one each number came from." %}</small>
+                    </label>
+                    <button class="swh-btn-outline" type="submit"><span class="material-symbols-outlined">refresh</span>{% trans "Update the code" %}</button>
+                </form>
+
+                <section class="swh-card">
+                    <p class="swh-section-label">{% trans "Download" %}</p>
+                    <ul class="swh-list">
+                        {% for d in downloads %}
+                            <li>
+                                <a class="swh-list__row" href="{{ d.href }}" download>
+                                    <span class="swh-avatar"><span class="material-symbols-outlined">{{ d.icon }}</span></span>
+                                    <span class="swh-list__main">
+                                        <span class="swh-list__title">{{ d.label }}</span>
+                                        <span class="swh-list__meta">{{ d.note }}</span>
+                                    </span>
+                                    <span class="material-symbols-outlined">download</span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <p class="swh-muted swh-qr__tip">{% trans "Print it at least 2.5 cm wide, keep the white border, and scan it once with a phone before printing many." %}</p>
+                </section>
+            </div>
+        </div>
+    </div>
+{% endblock %}

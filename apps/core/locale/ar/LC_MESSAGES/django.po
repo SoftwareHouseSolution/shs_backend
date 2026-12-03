@@ -2589,3 +2589,56 @@ msgstr "آخر زيارة"
 
 msgid "Visits: %(n)s"
 msgstr "الزيارات: %(n)s"
+
+# ── QR code page (apps.enquiries.admin_views) and client logo size ────────────────
+
+msgid "A different name for each print run (qr-card, qr-booth…) shows in QR leads which one each number came from."
+msgstr "اسم مختلف لكل طبعة (qr-card، qr-booth…) يوضّح في أرقام QR من أين جاء كل رقم."
+
+msgid "Download"
+msgstr "تحميل"
+
+msgid "For WhatsApp"
+msgstr "لواتساب"
+
+msgid "For a designer"
+msgstr "للمصمم"
+
+msgid "For print"
+msgstr "للطباعة"
+
+msgid "PNG, 2000 px: cards, banners, the booth"
+msgstr "PNG بدقة 2000 بكسل: كروت، بانرات، البوث"
+
+msgid "PNG, 600 px: WhatsApp, Facebook, Instagram"
+msgstr "PNG بدقة 600 بكسل: واتساب، فيسبوك، إنستجرام"
+
+msgid "Page language"
+msgstr "لغة الصفحة"
+
+msgid "Print it at least 2.5 cm wide, keep the white border, and scan it once with a phone before printing many."
+msgstr "اطبعه بعرض 2.5 سم على الأقل، واترك الإطار الأبيض حوله، وجرّب مسحه بالموبايل قبل طباعة كمية كبيرة."
+
+msgid "Print it or share it: whoever scans it leaves a phone number, which appears under QR leads, and then sees the company profile."
+msgstr "اطبعه أو شاركه: من يمسحه يترك رقم موبايله فيظهر في أرقام QR، ثم يرى ملف الشركة."
+
+msgid "QR code"
+msgstr "كود QR"
+
+msgid "SVG: sharp at any size, for Canva or a print shop"
+msgstr "SVG: واضح بأي مقاس، لكانفا أو المطبعة"
+
+msgid "Update the code"
+msgstr "تحديث الكود"
+
+msgid "100 = normal. Raise it for a logo that looks small, lower it for one that looks big (50-200)."
+msgstr "100 = الحجم العادي. ارفعه للوجو الذي يبدو صغيرًا، واخفضه للوجو الذي يبدو كبيرًا (50-200)."
+
+msgid "Clients page card"
+msgstr "بطاقة صفحة العملاء"
+
+msgid "Preview on the site"
+msgstr "المعاينة على الموقع"
+
+msgid "logo size (%)"
+msgstr "حجم اللوجو (%)"

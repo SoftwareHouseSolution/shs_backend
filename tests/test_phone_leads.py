@@ -1,7 +1,10 @@
 """The QR page: a phone number in, one row per person, the destination from Site settings."""
 
+import io
+
 import pytest
 from django.urls import reverse
+from PIL import Image
 from rest_framework.throttling import SimpleRateThrottle
 
 from apps.core.codes import ResponseCode
@@ -107,3 +110,47 @@ def test_leads_show_in_the_admin_and_on_the_dashboard(admin_client):
     assert "+201001234567" in listing and "tel:+201001234567" in listing
     dashboard = admin_client.get(reverse("admin:index"), HTTP_ACCEPT_LANGUAGE="en").content.decode()
     assert "QR leads" in dashboard and "+201001234567" in dashboard and "qr-booth" in dashboard
+
+
+@pytest.mark.django_db
+def test_the_admin_qr_page_previews_the_code_for_the_chosen_language_and_source(admin_client, settings):
+    settings.FRONTEND_URL = "https://www.example.com/"
+    html = admin_client.get(reverse("admin-qr-code") + "?lang=en&src=qr-booth").content.decode()
+    assert "https://www.example.com/en/connect?src=qr-booth" in html
+    assert "data:image/png;base64," in html
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("fmt", "kind", "name"),
+    [
+        ("png", "image/png", "swh-qr-ar.png"),
+        ("small", "image/png", "swh-qr-ar-small.png"),
+        ("svg", "image/svg+xml", "swh-qr-ar.svg"),
+    ],
+)
+def test_the_qr_code_downloads_with_the_logo(admin_client, fmt, kind, name):
+    response = admin_client.get(reverse("admin-qr-code-download") + f"?format={fmt}")
+    assert response["Content-Type"] == kind
+    assert f'filename="{name}"' in response["Content-Disposition"]
+    body = response.content
+    if fmt == "svg":
+        assert b"<svg" in body and b"data:image/png;base64," in body  # the logo is embedded
+    else:
+        img = Image.open(io.BytesIO(body))
+        assert img.width == img.height and img.width > (1000 if fmt == "png" else 400)
+
+
+@pytest.mark.django_db
+def test_a_source_cannot_inject_into_the_link(admin_client, settings):
+    settings.FRONTEND_URL = "https://www.example.com"
+    html = admin_client.get(reverse("admin-qr-code"), {"src": 'x"&evil=<b>'}).content.decode()
+    assert "https://www.example.com/ar/connect?src=xevilb" in html
+
+
+@pytest.mark.django_db
+def test_the_qr_page_needs_permission_to_see_leads(client, django_user_model):
+    user = django_user_model.objects.create_user("editor", password="x" * 12, is_staff=True)
+    client.force_login(user)
+    assert client.get(reverse("admin-qr-code")).status_code == 403
+    assert client.get(reverse("admin-qr-code-download")).status_code == 403

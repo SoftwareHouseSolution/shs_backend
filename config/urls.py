@@ -9,6 +9,7 @@ from apps.clients.views import ClientListView, ClientTaxonomyView
 from apps.content.views import PartnerListView, TestimonialListView
 from apps.core.admin_views import MediaCleanupView, SystemStatusView
 from apps.core.views import ApiNotFoundView, HealthView
+from apps.enquiries.admin_views import QRCodeDownloadView, QRCodeView
 from apps.enquiries.views import EnquiryCreateView, PhoneLeadCreateView
 from apps.events.views import EventDetailView, EventListView
 from apps.home.views import HomeView
@@ -52,6 +53,8 @@ urlpatterns = [
         admin.site.admin_view(MediaCleanupView.as_view()),
         name="admin-media-cleanup",
     ),
+    path(f"{settings.ADMIN_URL}qr-code/", admin.site.admin_view(QRCodeView.as_view()), name="admin-qr-code"),
+    path(f"{settings.ADMIN_URL}qr-code/download/", admin.site.admin_view(QRCodeDownloadView.as_view()), name="admin-qr-code-download"),
     path(settings.ADMIN_URL, admin.site.urls),
     # set_language — the admin's language switcher posts here.
     path("i18n/", include("django.conf.urls.i18n")),
