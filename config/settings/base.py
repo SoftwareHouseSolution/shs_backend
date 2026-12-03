@@ -192,6 +192,9 @@ REST_FRAMEWORK = {
         "anon": env("API_THROTTLE_ANON", default="600/min"),
         "enquiries": env("API_THROTTLE_ENQUIRIES", default="5/hour"),
         "reviews": env("API_THROTTLE_REVIEWS", default="5/hour"),
+        # QR page: one cheap row per number (a repeat only counts a visit), and a booth's
+        # Wi-Fi or a mobile carrier puts many visitors behind one IP, so generous.
+        "leads": env("API_THROTTLE_LEADS", default="300/hour"),
         # Each draft is a paid model call: generous for a client trying a few versions,
         # tight enough that nobody can run up the bill.
         "review_drafts": env("API_THROTTLE_REVIEW_DRAFTS", default="30/hour"),
@@ -412,6 +415,12 @@ UNFOLD = {
                         "icon": "inbox",
                         "link": reverse_lazy("admin:enquiries_enquiry_changelist"),
                         "badge": "apps.enquiries.admin.new_enquiry_badge",
+                    },
+                    {
+                        "title": _("QR leads"),
+                        "icon": "qr_code_2",
+                        "link": reverse_lazy("admin:enquiries_phonelead_changelist"),
+                        "badge": "apps.enquiries.admin.new_lead_badge",
                     },
                     {
                         "title": _("Client reviews"),

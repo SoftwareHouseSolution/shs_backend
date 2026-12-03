@@ -31,3 +31,37 @@ class Enquiry(TimeStampedModel):
 
     def __str__(self):
         return f"{self.full_name} <{self.email}>"
+
+
+class PhoneLead(TimeStampedModel):
+    """A phone number left on the QR landing page (/[lang]/connect), the step between
+    scanning the code on a printed card or stand and seeing the company profile.
+
+    One row per number: scanning again does not add a row, it counts another visit and
+    moves `last_visit_at`, so the list stays one line per person."""
+
+    class Status(models.TextChoices):
+        NEW = "new", _("New")
+        CONTACTED = "contacted", _("Contacted")
+        CLOSED = "closed", _("Closed")
+
+    phone = models.CharField(
+        _("phone"), max_length=20, unique=True, help_text=_("International form, e.g. +201001234567.")
+    )
+    phone_as_typed = models.CharField(_("as typed"), max_length=40, blank=True)
+    language = models.CharField(_("language"), max_length=5, choices=settings.LANGUAGES, default="en")
+    source = models.CharField(
+        _("source"), max_length=60, blank=True, help_text=_("The ?src= of the scanned link, e.g. qr-booth.")
+    )
+    visits = models.PositiveIntegerField(_("visits"), default=1)
+    last_visit_at = models.DateTimeField(_("last visit"), auto_now_add=True, db_index=True)
+    status = models.CharField(_("status"), max_length=20, choices=Status.choices, default=Status.NEW, db_index=True)
+    internal_notes = models.TextField(_("internal notes"), blank=True)
+
+    class Meta:
+        verbose_name = _("QR lead")
+        verbose_name_plural = _("QR leads")
+        ordering = ["-last_visit_at"]
+
+    def __str__(self):
+        return self.phone

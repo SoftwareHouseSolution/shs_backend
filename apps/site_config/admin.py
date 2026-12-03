@@ -22,6 +22,7 @@ class SiteSettingsAdmin(SingletonAdminMixin, ContentAdmin):
         (_("Contact"), {"fields": ["phone_display", "phone_link", "whatsapp_url", "sales_email", "careers_email", "enquiry_notification_email"]}),
         (_("Buttons and footer"), {"fields": ["primary_cta_url", "copyright_year", "updated_at"]}),
         (_("Client reviews"), {"fields": ["review_share_url"]}),
+        (_("QR code page"), {"fields": ["qr_redirect_url"]}),
         *translated_fieldsets(
             translated=["site_name", "address", "primary_cta_label", "footer_blurb", "rights_text", "contact_heading", "contact_body", "contact_cta_label", "default_meta_title", "default_meta_description"],
         ),

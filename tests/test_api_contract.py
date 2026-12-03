@@ -25,7 +25,7 @@ READ_ENDPOINTS = [
 ]
 
 # Routes that are deliberately not JSON-envelope endpoints, or are covered elsewhere.
-NOT_IN_SWEEP = {"schema/", "docs/", "redoc/", "enquiries/", "reviews/", "reviews/draft/", "analytics/collect/"}
+NOT_IN_SWEEP = {"schema/", "docs/", "redoc/", "enquiries/", "leads/", "reviews/", "reviews/draft/", "analytics/collect/"}
 
 
 @pytest.mark.parametrize("lang", ["en", "ar"])

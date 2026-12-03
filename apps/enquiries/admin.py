@@ -1,10 +1,11 @@
 from django.contrib import admin
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from unfold.decorators import action, display
 
 from apps.core.admin_utils import PlainAdmin
 
-from .models import Enquiry
+from .models import Enquiry, PhoneLead
 
 
 def new_enquiry_badge(request):
@@ -45,3 +46,50 @@ class EnquiryAdmin(PlainAdmin):
     @action(description=_("Mark as closed"))
     def mark_closed(self, request, queryset):
         queryset.update(status=Enquiry.Status.CLOSED)
+
+
+def new_lead_badge(request):
+    """Sidebar badge: QR leads nobody has called yet."""
+    return PhoneLead.objects.filter(status=PhoneLead.Status.NEW).count() or None
+
+
+@admin.register(PhoneLead)
+class PhoneLeadAdmin(PlainAdmin):
+    list_display = ["phone_link", "status_label", "visits", "source", "language", "created_at", "last_visit_at"]
+    list_filter = ["status", "source", "language", "created_at"]
+    search_fields = ["phone", "phone_as_typed", "internal_notes"]
+    date_hierarchy = "created_at"
+    readonly_fields = ["phone", "phone_as_typed", "whatsapp", "language", "source", "visits", "created_at", "last_visit_at"]
+    fieldsets = [
+        (_("Visitor"), {"fields": ["phone", "whatsapp", "phone_as_typed"]}),
+        (_("Context"), {"fields": ["source", "language", "visits", "created_at", "last_visit_at"]}),
+        (_("Follow-up"), {"fields": ["status", "internal_notes"]}),
+    ]
+    actions = ["mark_contacted", "mark_closed"]
+
+    def has_add_permission(self, request):
+        return False
+
+    @display(description=_("Phone"), ordering="phone")
+    def phone_link(self, obj):
+        return format_html('<a href="tel:{}" dir="ltr">{}</a>', obj.phone, obj.phone)
+
+    @display(description=_("WhatsApp"))
+    def whatsapp(self, obj):
+        return format_html('<a href="https://wa.me/{}" target="_blank" rel="noopener">{}</a>', obj.phone.lstrip("+"), _("Open chat"))
+
+    @display(
+        description=_("Status"),
+        ordering="status",
+        label={PhoneLead.Status.NEW.label: "info", PhoneLead.Status.CONTACTED.label: "warning", PhoneLead.Status.CLOSED.label: "success"},
+    )
+    def status_label(self, obj):
+        return obj.get_status_display()
+
+    @action(description=_("Mark as contacted"))
+    def mark_contacted(self, request, queryset):
+        queryset.update(status=PhoneLead.Status.CONTACTED)
+
+    @action(description=_("Mark as closed"))
+    def mark_closed(self, request, queryset):
+        queryset.update(status=PhoneLead.Status.CLOSED)

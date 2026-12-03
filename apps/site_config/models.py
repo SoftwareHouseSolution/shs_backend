@@ -86,6 +86,14 @@ class SiteSettings(SingletonModel, TimeStampedModel):
             "Leave empty to hide that step."
         ),
     )
+    qr_redirect_url = LinkField(
+        _("after the QR page, open"),
+        default="/customers",
+        help_text=_(
+            "Where visitors go after leaving their number on the QR page (/ar/connect). "
+            "A page of this site (/customers) or a full link, e.g. the company profile PDF."
+        ),
+    )
 
     class Meta:
         verbose_name = _("site settings")

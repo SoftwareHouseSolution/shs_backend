@@ -281,9 +281,39 @@ def dashboard_callback(request, context):
             "content_blocks": PageBlock.objects.count(),
             **_visitor_context(),
             **_review_context(),
+            **_lead_context(),
         }
     )
     return context
+
+
+def _lead_context() -> dict:
+    """The dashboard's QR leads card: numbers left on the QR page, newest visit first."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from apps.enquiries.models import PhoneLead
+
+    url = reverse("admin:enquiries_phonelead_changelist")
+    now = timezone.now()
+    start_of_day = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0)
+    leads = PhoneLead.objects.all()
+    tones = {PhoneLead.Status.NEW: "danger", PhoneLead.Status.CONTACTED: "warning", PhoneLead.Status.CLOSED: "success"}
+    return {
+        "lead_url": url,
+        "lead_stats": [
+            {"label": _("Today"), "value": leads.filter(created_at__gte=start_of_day).count()},
+            {"label": _("Last 7 days"), "value": leads.filter(created_at__gte=now - timedelta(days=7)).count()},
+            {"label": _("Not called yet"), "value": leads.filter(status=PhoneLead.Status.NEW).count(),
+             "link": f"{url}?status__exact={PhoneLead.Status.NEW.value}"},
+            {"label": _("Total"), "value": leads.count()},
+        ],
+        "latest_leads": [
+            {"lead": lead, "url": reverse("admin:enquiries_phonelead_change", args=[lead.pk]), "tone": tones.get(lead.status, "neutral")}
+            for lead in leads.order_by("-last_visit_at")[:6]
+        ],
+    }
 
 def _review_context() -> dict:
     from apps.reviews.reports import dashboard_context

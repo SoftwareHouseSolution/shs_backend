@@ -2527,3 +2527,65 @@ msgstr "الصفحات القانونية"
 
 msgid "link in the footer"
 msgstr "رابط في أسفل الموقع"
+
+# ── QR leads (apps.enquiries.PhoneLead) ─────────────────────────────────────────────
+
+msgid "All QR leads"
+msgstr "كل أرقام QR"
+
+msgid "Contacted"
+msgstr "تم التواصل"
+
+msgid "Enter a valid mobile number, e.g. 010 1234 5678."
+msgstr "اكتب رقم موبايل صحيح، مثل ⁦010 1234 5678⁩."
+
+msgid "International form, e.g. +201001234567."
+msgstr "بالصيغة الدولية، مثل ‎+201001234567."
+
+msgid "Mark as contacted"
+msgstr "تحديد كـ «تم التواصل»"
+
+msgid "No numbers yet. Visitors who scan the QR code and leave their number appear here."
+msgstr "لا توجد أرقام بعد. من يمسح كود QR ويترك رقمه يظهر هنا."
+
+msgid "Not called yet"
+msgstr "لم يتم الاتصال بعد"
+
+msgid "Open chat"
+msgstr "فتح المحادثة"
+
+msgid "Phone"
+msgstr "الهاتف"
+
+msgid "QR code page"
+msgstr "صفحة كود QR"
+
+msgid "QR lead"
+msgstr "رقم من QR"
+
+msgid "QR leads"
+msgstr "أرقام QR"
+
+msgid "Thank you! Opening our company profile…"
+msgstr "شكرًا لك! جارٍ فتح ملف الشركة…"
+
+msgid "The ?src= of the scanned link, e.g. qr-booth."
+msgstr "قيمة ‎?src=‎ في الرابط الممسوح، مثل qr-booth."
+
+msgid "WhatsApp"
+msgstr "واتساب"
+
+msgid "Where visitors go after leaving their number on the QR page (/ar/connect). A page of this site (/customers) or a full link, e.g. the company profile PDF."
+msgstr "إلى أين يذهب الزائر بعد ترك رقمه في صفحة QR ‏(/ar/connect). صفحة من الموقع (/customers) أو رابط كامل، مثل ملف بروفايل الشركة PDF."
+
+msgid "after the QR page, open"
+msgstr "بعد صفحة QR، افتح"
+
+msgid "as typed"
+msgstr "كما كُتب"
+
+msgid "last visit"
+msgstr "آخر زيارة"
+
+msgid "Visits: %(n)s"
+msgstr "الزيارات: %(n)s"

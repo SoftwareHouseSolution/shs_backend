@@ -4,6 +4,7 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
 from .models import Enquiry
+from .phone import normalise_phone
 
 _PHONE = re.compile(r"^\+?[0-9 ()\-]{6,30}$")
 
@@ -40,3 +41,26 @@ class EnquiryReceiptSerializer(serializers.ModelSerializer):
 
     def get_reference(self, obj) -> str:
         return f"ENQ-{obj.pk:06d}" if obj.pk else "ENQ-000000"
+
+
+class PhoneLeadCreateSerializer(serializers.Serializer):
+    phone = serializers.CharField(max_length=40, trim_whitespace=True)
+    source = serializers.CharField(max_length=60, required=False, allow_blank=True, default="")
+    # Honeypot: hidden in the form, so only bots fill it in.
+    website = serializers.CharField(required=False, allow_blank=True, default="", write_only=True)
+
+    def validate_phone(self, value: str) -> str:
+        if not normalise_phone(value):
+            raise serializers.ValidationError(_("Enter a valid mobile number, e.g. 010 1234 5678."))
+        return value
+
+    def validate_source(self, value: str) -> str:
+        return re.sub(r"[^\w.\-]", "", value)[:60]
+
+    @property
+    def is_bot(self) -> bool:
+        return bool(self.validated_data.get("website"))
+
+
+class PhoneLeadReceiptSerializer(serializers.Serializer):
+    redirect = serializers.CharField(help_text="Where to send the visitor next: a site path without /en or /ar, or a full URL.")

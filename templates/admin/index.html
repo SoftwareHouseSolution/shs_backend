@@ -127,6 +127,41 @@
             </section>
         </div>
 
+        {# ── QR leads: phone numbers left on the QR page (/ar/connect), see _lead_context ── #}
+        <div class="swh-heading">
+            <h2>{% trans "QR leads" %}</h2>
+            <a class="swh-link swh-heading__action" href="{{ lead_url }}">{% trans "All QR leads" %} <span class="swh-arrow">{% if LANGUAGE_BIDI %}←{% else %}→{% endif %}</span></a>
+        </div>
+        <section class="swh-card">
+            <div class="swh-pipeline__legend swh-pipeline__legend--4">
+                {% for s in lead_stats %}
+                    <a href="{{ s.link|default:lead_url }}" class="swh-stat">
+                        <span class="swh-stat__label">{{ s.label }}</span>
+                        <span class="swh-stat__value">{{ s.value }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+            {% if latest_leads %}
+                <ul class="swh-list">
+                    {% for row in latest_leads %}
+                        <li>
+                            <a href="{{ row.url }}" class="swh-list__row">
+                                <span class="swh-avatar"><span class="material-symbols-outlined">call</span></span>
+                                <span class="swh-list__main">
+                                    <span class="swh-list__title" dir="ltr">{{ row.lead.phone }}</span>
+                                    <span class="swh-list__meta">{% if row.lead.source %}{{ row.lead.source }} · {% endif %}{{ row.lead.get_language_display }}{% if row.lead.visits > 1 %} · {% blocktrans with n=row.lead.visits %}Visits: {{ n }}{% endblocktrans %}{% endif %}</span>
+                                </span>
+                                <span class="swh-pill swh-pill--{{ row.tone }}">{{ row.lead.get_status_display }}</span>
+                                <span class="swh-list__time">{{ row.lead.last_visit_at|date:"j M, H:i" }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="swh-empty"><span class="material-symbols-outlined">qr_code_2</span>{% trans "No numbers yet. Visitors who scan the QR code and leave their number appear here." %}</p>
+            {% endif %}
+        </section>
+
         {# ── Client reviews: see apps.reviews.reports ────────────────────────── #}
         <div class="swh-heading">
             <h2>{% trans "Client reviews" %}</h2>

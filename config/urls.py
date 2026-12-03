@@ -9,7 +9,7 @@ from apps.clients.views import ClientListView, ClientTaxonomyView
 from apps.content.views import PartnerListView, TestimonialListView
 from apps.core.admin_views import MediaCleanupView, SystemStatusView
 from apps.core.views import ApiNotFoundView, HealthView
-from apps.enquiries.views import EnquiryCreateView
+from apps.enquiries.views import EnquiryCreateView, PhoneLeadCreateView
 from apps.events.views import EventDetailView, EventListView
 from apps.home.views import HomeView
 from apps.legal.views import LegalDocumentView
@@ -31,6 +31,7 @@ api_v1 = [
     path("partners/", PartnerListView.as_view(), name="partner-list"),
     path("legal/<slug:slug>/", LegalDocumentView.as_view(), name="legal-detail"),
     path("enquiries/", EnquiryCreateView.as_view(), name="enquiry-create"),
+    path("leads/", PhoneLeadCreateView.as_view(), name="lead-create"),
     path("reviews/", ReviewCreateView.as_view(), name="review-create"),
     path("reviews/draft/", ReviewDraftView.as_view(), name="review-draft"),
     path("analytics/collect/", CollectView.as_view(), name="analytics-collect"),

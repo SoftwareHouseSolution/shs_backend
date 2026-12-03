@@ -34,6 +34,7 @@ class SiteSettingsSerializer(serializers.ModelSerializer):
             "phone_link",
             "whatsapp_url",
             "review_share_url",
+            "qr_redirect_url",
             "sales_email",
             "careers_email",
             "address",
