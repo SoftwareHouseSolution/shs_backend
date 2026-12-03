@@ -55,7 +55,10 @@ def new_lead_badge(request):
 
 @admin.register(PhoneLead)
 class PhoneLeadAdmin(PlainAdmin):
-    list_display = ["phone_link", "status_label", "visits", "source", "language", "created_at", "last_visit_at"]
+    # The number opens the record; calling and WhatsApp have their own column, so a click
+    # on the number is never taken by a tel: link.
+    list_display = ["phone_number", "contact", "status_label", "visits", "source", "language", "created_at", "last_visit_at"]
+    list_display_links = ["phone_number"]
     list_filter = ["status", "source", "language", "created_at"]
     search_fields = ["phone", "phone_as_typed", "internal_notes"]
     date_hierarchy = "created_at"
@@ -71,8 +74,18 @@ class PhoneLeadAdmin(PlainAdmin):
         return False
 
     @display(description=_("Phone"), ordering="phone")
-    def phone_link(self, obj):
-        return format_html('<a href="tel:{}" dir="ltr">{}</a>', obj.phone, obj.phone)
+    def phone_number(self, obj):
+        return format_html('<span dir="ltr">{}</span>', obj.phone)
+
+    @display(description=_("Contact"))
+    def contact(self, obj):
+        return format_html(
+            '<a href="tel:{}" title="{}" class="material-symbols-outlined">call</a>&nbsp;&nbsp;'
+            '<a href="https://wa.me/{}" target="_blank" rel="noopener" title="WhatsApp" class="material-symbols-outlined">chat</a>',
+            obj.phone,
+            _("Call"),
+            obj.phone.lstrip("+"),
+        )
 
     @display(description=_("WhatsApp"))
     def whatsapp(self, obj):

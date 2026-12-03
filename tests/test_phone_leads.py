@@ -105,9 +105,13 @@ def test_submissions_are_rate_limited(api, monkeypatch):
 
 @pytest.mark.django_db
 def test_leads_show_in_the_admin_and_on_the_dashboard(admin_client):
-    PhoneLead.objects.create(phone="+201001234567", source="qr-booth")
+    lead = PhoneLead.objects.create(phone="+201001234567", source="qr-booth")
     listing = admin_client.get(reverse("admin:enquiries_phonelead_changelist")).content.decode()
     assert "+201001234567" in listing and "tel:+201001234567" in listing
+    # The number opens the record (the call link lives in its own column).
+    change = reverse("admin:enquiries_phonelead_change", args=[lead.pk])
+    assert f'href="{change}' in listing
+    assert admin_client.get(change).status_code == 200
     dashboard = admin_client.get(reverse("admin:index"), HTTP_ACCEPT_LANGUAGE="en").content.decode()
     assert "QR leads" in dashboard and "+201001234567" in dashboard and "qr-booth" in dashboard
 
