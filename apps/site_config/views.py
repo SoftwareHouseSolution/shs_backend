@@ -1,6 +1,8 @@
 from apps.core.schema import api_schema, envelope
 from apps.core.views import CachedObjectView
 from apps.legal.serializers import LegalLinkSerializer, published_pages
+from apps.occasions.selectors import ranked
+from apps.occasions.serializers import occasion_payload
 
 from . import selectors
 from .serializers import (
@@ -16,7 +18,7 @@ from .serializers import (
 
 class SiteView(CachedObjectView):
     """Everything every page needs, in one request: settings, navigation, footer, social
-    links and badges. The frontend layout fetches this once per language."""
+    links, badges and occasion themes. The frontend layout fetches this once per language."""
 
     cache_namespace = "site"
 
@@ -39,4 +41,5 @@ class SiteView(CachedObjectView):
             "social_links": SocialLinkSerializer(selectors.social_links(), many=True).data,
             "badges": BadgeSerializer(selectors.badges(), many=True, context=ctx).data,
             "legal_pages": LegalLinkSerializer(published_pages(), many=True).data,
+            "occasions": [occasion_payload(theme, request) for theme in ranked()],
         }

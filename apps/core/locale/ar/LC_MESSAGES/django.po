@@ -2645,3 +2645,237 @@ msgstr "حجم اللوجو (%)"
 
 msgid "Call"
 msgstr "اتصال"
+
+msgid "%(name)s (copy)"
+msgstr "%(name)s (نسخة)"
+
+msgid "A line under the greeting, e.g. your holiday hours or an offer."
+msgstr "سطر تحت التهنئة، مثل مواعيد العمل في الإجازة أو عرض خاص."
+
+msgid "A theme that comes back every year must last less than a year."
+msgstr "المظهر الذي يعود كل عام يجب أن تكون مدته أقل من سنة."
+
+msgid "Activate"
+msgstr "تفعيل"
+
+msgid "Any day, while it is on"
+msgstr "أي يوم، ما دام مفعّلًا"
+
+msgid "Button"
+msgstr "زر"
+
+msgid "Buttons, links and icons take the colour below. Off: they stay blue."
+msgstr "الأزرار والروابط والأيقونات تأخذ اللون بالأسفل. عند الإيقاف تبقى زرقاء."
+
+msgid "Christmas: Santa, his reindeer and a garland"
+msgstr "الكريسماس: بابا نويل وغزاله وزينة الصنوبر"
+
+msgid "Comes back on the same days each year. For Christmas or New Year; Ramadan and the Eids move, so give them new days each year."
+msgstr "يعود في الأيام نفسها كل عام. مناسب للكريسماس ورأس السنة؛ أما رمضان والعيدان فمواعيدهم تتغير، فحدّد لهم أيامًا جديدة كل عام."
+
+msgid "Confetti"
+msgstr "قصاصات ملوّنة"
+
+msgid "Copied, switched off. Check its days, then activate it."
+msgstr "تم النسخ والنسخة متوقفة. راجع أيامها ثم فعّلها."
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Darkened or lightened where needed so text always reads, in light and dark mode."
+msgstr "يُغمَّق أو يُفتَّح عند الحاجة ليظل النص مقروءًا في الوضعين الفاتح والداكن."
+
+msgid "Days"
+msgstr "الأيام"
+
+msgid "Deactivate"
+msgstr "إيقاف"
+
+msgid "Eid al-Adha: the sheep, green hills and bunting"
+msgstr "عيد الأضحى: الخروف والتلال الخضراء والأعلام"
+
+msgid "Eid al-Fitr: a child with balloons, and bunting"
+msgstr "عيد الفطر: طفل بالبالونات وأعلام الزينة"
+
+msgid "Empty: from the moment it is activated."
+msgstr "فارغ: من لحظة التفعيل."
+
+msgid "Empty: the card has no button."
+msgstr "فارغ: البطاقة بدون زر."
+
+msgid "Empty: until you switch it off."
+msgstr "فارغ: حتى توقفه بنفسك."
+
+msgid "Enter a colour as # and six digits, e.g. #b3262e."
+msgstr "اكتب اللون بعلامة # وستة رموز، مثل #b3262e."
+
+msgid "Falling snow"
+msgstr "ثلج يتساقط"
+
+msgid "Finished"
+msgstr "انتهى"
+
+msgid "For you, in this list. Visitors do not see it."
+msgstr "لك أنت في هذه القائمة. لا يراه الزوار."
+
+msgid "From %(day)s, until switched off"
+msgstr "من %(day)s حتى يتم إيقافه"
+
+msgid "Give the first and last day, so it knows when to come back."
+msgstr "حدّد أول يوم وآخر يوم ليُعرف متى يعود."
+
+msgid "Greeting card"
+msgstr "بطاقة التهنئة"
+
+msgid "It shares days with %(others)s. Visitors see one at a time: the one that starts later."
+msgstr "يشترك في أيام مع %(others)s. يرى الزوار مظهرًا واحدًا في كل وقت: الذي يبدأ لاحقًا."
+
+msgid "Look"
+msgstr "الشكل"
+
+msgid "Moves over the top picture only, never over text visitors are reading."
+msgstr "يتحرك فوق الصورة العلوية فقط، وليس فوق النص الذي يقرؤه الزوار."
+
+msgid "Occasion themes"
+msgstr "مظاهر المناسبات"
+
+msgid "Off"
+msgstr "متوقف"
+
+msgid "On the website"
+msgstr "على الموقع"
+
+msgid "On the website now"
+msgstr "على الموقع الآن"
+
+msgid "On the website now: %(name)s"
+msgstr "على الموقع الآن: %(name)s"
+
+msgid "On, but another theme is showing"
+msgstr "مفعّل، لكن مظهرًا آخر يظهر الآن"
+
+msgid "On: the website wears this theme on its days. Off: it never shows, whatever the days."
+msgstr "مفعّل: يرتدي الموقع هذا المظهر في أيامه. متوقف: لا يظهر أبدًا مهما كانت الأيام."
+
+msgid "Opens once per visitor on the home page, then waits behind a small button in the corner."
+msgstr "تفتح مرة واحدة لكل زائر في الصفحة الرئيسية، ثم تنتظر خلف زر صغير في الركن."
+
+msgid "Optional, replaces the ready one. A see-through PNG or WebP that repeats side by side, 1280 × 160."
+msgstr "اختياري، بدلًا من الجاهزة. صورة PNG أو WebP بخلفية شفافة تتكرر جنبًا إلى جنب، 1280 × 160."
+
+msgid "Optional, replaces the ready one. Wide, about 800 × 450."
+msgstr "اختياري، بدلًا من الجاهزة. صورة عريضة، حوالي 800 × 450."
+
+msgid "Preview on the website"
+msgstr "معاينة على الموقع"
+
+msgid "Ramadan: the mesaharati, lanterns and crescents"
+msgstr "رمضان: المسحراتي والفوانيس والأهلّة"
+
+msgid "Rising balloons"
+msgstr "بالونات تصعد"
+
+msgid "Said by the characters and written on the greeting card."
+msgstr "تقولها الشخصيات وتُكتب على بطاقة التهنئة."
+
+msgid "Scheduled"
+msgstr "مجدول"
+
+msgid "See it"
+msgstr "شاهده"
+
+msgid "String lights: New Year, an anniversary, any celebration"
+msgstr "حبال أضواء: رأس السنة أو ذكرى سنوية أو أي احتفال"
+
+msgid "Switch a theme on below and save. It shows on its days and goes off by itself."
+msgstr "فعّل مظهرًا بالأسفل واحفظ. يظهر في أيامه ويختفي وحده."
+
+msgid "The garland, lanterns or bunting under the menu bar."
+msgstr "الزينة أو الفوانيس أو الأعلام تحت شريط القائمة."
+
+msgid "The last day is before the first day."
+msgstr "آخر يوم قبل أول يوم."
+
+msgid "The website is wearing its own look."
+msgstr "الموقع بمظهره الأصلي."
+
+msgid "They cross the bottom of the top picture and greet the visitor. String lights have none."
+msgstr "تعبر أسفل الصورة العلوية وتحيّي الزائر. حبال الأضواء بدون شخصيات."
+
+msgid "Twinkling stars"
+msgstr "نجوم تتلألأ"
+
+msgid "Until %(day)s"
+msgstr "حتى %(day)s"
+
+msgid "Write what the button says."
+msgstr "اكتب نص الزر."
+
+msgid "Your own pictures"
+msgstr "صورك الخاصة"
+
+msgid "activated"
+msgstr "مفعّل"
+
+msgid "button text"
+msgstr "نص الزر"
+
+msgid "colour"
+msgstr "اللون"
+
+msgid "colour the website"
+msgstr "تلوين الموقع"
+
+msgid "decoration"
+msgstr "الزينة"
+
+msgid "effect"
+msgstr "المؤثر"
+
+msgid "every year"
+msgstr "كل عام"
+
+msgid "first day"
+msgstr "أول يوم"
+
+msgid "greeting"
+msgstr "التهنئة"
+
+msgid "greeting card"
+msgstr "بطاقة التهنئة"
+
+msgid "hanging decoration"
+msgstr "الزينة المعلّقة"
+
+msgid "last day"
+msgstr "آخر يوم"
+
+msgid "occasion theme"
+msgstr "مظهر مناسبة"
+
+msgid "occasion themes"
+msgstr "مظاهر المناسبات"
+
+msgid "walking characters"
+msgstr "الشخصيات المتحركة"
+
+msgid "your own card picture"
+msgstr "صورة البطاقة الخاصة بك"
+
+msgid "your own hanging decoration"
+msgstr "الزينة المعلّقة الخاصة بك"
+
+msgid "“%(name)s” is activated, but its days have passed. Give it new days to show it."
+msgstr "«%(name)s» مفعّل، لكن أيامه انتهت. حدّد له أيامًا جديدة ليظهر."
+
+msgid "“%(name)s” is off. The website is back to its own look."
+msgstr "تم إيقاف «%(name)s». عاد الموقع إلى مظهره الأصلي."
+
+msgid "“%(name)s” is activated, but visitors see “%(other)s” now."
+msgstr "«%(name)s» مفعّل، لكن الزوار يرون «%(other)s» الآن."
+
+msgid "“%(name)s” is on the website now."
+msgstr "«%(name)s» يظهر على الموقع الآن."
+
+msgid "“%(name)s” will show by itself on its days: %(days)s."
+msgstr "سيظهر «%(name)s» وحده في أيامه: %(days)s."

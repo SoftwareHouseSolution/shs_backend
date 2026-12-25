@@ -3,6 +3,7 @@ from rest_framework import serializers
 
 from apps.core.i18n import direction
 from apps.core.serializers import MediaUrlField
+from apps.occasions.serializers import OccasionSerializer
 
 from .models import Badge, NavigationItem, SiteSettings, SocialLink
 
@@ -124,3 +125,4 @@ class SitePayloadSerializer(serializers.Serializer):
     social_links = SocialLinkSerializer(many=True)
     badges = BadgeSerializer(many=True)
     legal_pages = serializers.ListField(child=serializers.DictField(), help_text="Published legal pages: {slug, title, in_footer}. A page not listed is off.")
+    occasions = OccasionSerializer(many=True, help_text="Activated occasion themes, now or later. Show the first whose starts_at/ends_at include the present moment.")

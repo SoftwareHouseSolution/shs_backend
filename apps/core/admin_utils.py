@@ -282,6 +282,7 @@ def dashboard_callback(request, context):
             **_visitor_context(),
             **_review_context(),
             **_lead_context(),
+            **_occasion_context(),
         }
     )
     return context
@@ -314,6 +315,13 @@ def _lead_context() -> dict:
             for lead in leads.order_by("-last_visit_at")[:6]
         ],
     }
+
+
+def _occasion_context() -> dict:
+    from apps.occasions.admin import dashboard_context
+
+    return dashboard_context()
+
 
 def _review_context() -> dict:
     from apps.reviews.reports import dashboard_context

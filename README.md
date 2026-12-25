@@ -189,6 +189,7 @@ backend/
 │   │   ├── seeding.py + management/commands/seed_content.py
 │   │   └── locale/ar/        # Arabic API messages
 │   ├── site_config/          # Site settings, navigation, footer columns, social links, badges
+│   ├── occasions/            # occasion themes (Christmas, Ramadan, the Eids…): days, colour, preview link
 │   ├── home/                 # Home page singleton, hero slides, figures, section items
 │   ├── pages/                # Pages → content blocks → items; blocks.py = block strategies
 │   ├── content/              # shared: comparison tables, testimonials, partners
@@ -304,6 +305,24 @@ updated" date. **Published** switches the page on or off (off: the page is a 404
 footer link goes); **Link in the footer** hides just the link. App-store listings point at
 the privacy policy's address, so keep it published while the apps are live.
 
+**Occasion themes** (**Site → Occasion themes**). Dress the website for Christmas, New Year,
+Ramadan, Eid al-Fitr or Eid al-Adha, or add your own. Five ready themes come with it, all
+switched **off**.
+
+- **Activated** in the list (or **Activate** on the theme) switches one on; with days set it
+  shows only on those days, first and last included, in the site's time zone. *Every year*
+  suits Christmas and New Year. Ramadan and the Eids move, so give them new days each year
+  (**Copy** keeps last year's).
+- One theme shows at a time: the one that starts later wins, then hands back. The list says
+  which one is on the website now, and warns when two share days.
+- **Look** picks the hanging decoration, the walking characters, the effect (snow, stars,
+  confetti, balloons) and one colour for buttons and links; its shades are worked out so text
+  stays readable in light and dark mode. **Greeting card** holds the message and a button.
+- **Preview on the website** opens the site wearing the theme before anyone else sees it.
+  The link works for one day.
+- Visitors can switch the decorations off, and they stay still for anyone who asked their
+  device for less motion. With no theme on, the site loads nothing extra.
+
 **Review drafts.** With `ANTHROPIC_API_KEY` set, each draft is written by Claude
 (`REVIEW_AI_MODEL`) from that client's own answers and words, in Egyptian Arabic on the Arabic
 page, from a randomly chosen opening angle, so two clients with the same answers still get
@@ -350,7 +369,8 @@ Base URL: `/api/v1/`. Public, anonymous, JSON only.
 | Method | Path | Returns | Notes |
 | --- | --- | --- | --- |
 | GET | `/health/` | `{status, database}` | 503 when the database is down; not rate-limited |
-| GET | `/site/` | settings, navigation, footer columns, social links, badges, language | One request for everything every page needs |
+| GET | `/site/` | settings, navigation, footer columns, social links, badges, occasions, language | One request for everything every page needs |
+| GET | `/occasions/preview/{token}/` | one occasion theme, switched on or not | signed link from the admin, valid for one day; 404 otherwise |
 | GET | `/home/` | hero, figures, client band, services, big picture, comparison table, testimonial, how-to, events, closing band, SEO | |
 | GET | `/pages/` | published pages `{slug, template, title, updated_at}` | paginated; `?template=`, `?search=`, `?ordering=` |
 | GET | `/pages/{slug}/` | header, SEO, breadcrumb parent, intro video, ordered `blocks` | 404 if unpublished |

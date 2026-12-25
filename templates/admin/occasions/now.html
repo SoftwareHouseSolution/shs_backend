@@ -1,0 +1,15 @@
+{% load i18n %}
+{# Above the list (Admin → Occasion themes): what visitors see at this moment. #}
+<div class="swh-occ-now{% if occasion_now %} swh-occ-now--on{% endif %}">
+    <span class="material-symbols-outlined">{% if occasion_now %}celebration{% else %}web{% endif %}</span>
+    <p>
+        {% if occasion_now %}
+            <strong>{% blocktrans with name=occasion_now.theme.name %}On the website now: {{ name }}{% endblocktrans %}</strong>
+            <span>{{ occasion_now.days }}</span>
+        {% else %}
+            <strong>{% trans "The website is wearing its own look." %}</strong>
+            <span>{% trans "Switch a theme on below and save. It shows on its days and goes off by itself." %}</span>
+        {% endif %}
+    </p>
+    {% if occasion_now %}<a class="swh-link" href="{{ occasion_now.url }}" target="_blank" rel="noopener">{% trans "See it" %}</a>{% endif %}
+</div>

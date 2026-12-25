@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "apps.enquiries",
     "apps.reviews",
     "apps.legal",
+    "apps.occasions",
     "apps.analytics",
 ]
 
@@ -380,6 +381,7 @@ UNFOLD = {
                     {"title": _("Social links"), "icon": "share", "link": reverse_lazy("admin:site_config_sociallink_changelist")},
                     {"title": _("Badges"), "icon": "verified", "link": reverse_lazy("admin:site_config_badge_changelist")},
                     {"title": _("Legal pages"), "icon": "policy", "link": reverse_lazy("admin:legal_legaldocument_changelist")},
+                    {"title": _("Occasion themes"), "icon": "celebration", "link": reverse_lazy("admin:occasions_occasiontheme_changelist")},
                 ],
             },
             {

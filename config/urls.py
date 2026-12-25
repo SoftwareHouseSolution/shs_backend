@@ -14,6 +14,7 @@ from apps.enquiries.views import EnquiryCreateView, PhoneLeadCreateView
 from apps.events.views import EventDetailView, EventListView
 from apps.home.views import HomeView
 from apps.legal.views import LegalDocumentView
+from apps.occasions.views import OccasionPreviewView
 from apps.pages.views import PageDetailView, PageListView
 from apps.reviews.views import ReviewCreateView, ReviewDraftView
 from apps.site_config.views import SiteView
@@ -31,6 +32,7 @@ api_v1 = [
     path("testimonials/", TestimonialListView.as_view(), name="testimonial-list"),
     path("partners/", PartnerListView.as_view(), name="partner-list"),
     path("legal/<slug:slug>/", LegalDocumentView.as_view(), name="legal-detail"),
+    path("occasions/preview/<str:token>/", OccasionPreviewView.as_view(), name="occasion-preview"),
     path("enquiries/", EnquiryCreateView.as_view(), name="enquiry-create"),
     path("leads/", PhoneLeadCreateView.as_view(), name="lead-create"),
     path("reviews/", ReviewCreateView.as_view(), name="review-create"),

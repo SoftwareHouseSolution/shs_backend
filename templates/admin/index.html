@@ -19,6 +19,9 @@
                 <p class="swh-hero__date">{% now "l, j F Y" %}</p>
                 <h1 class="swh-hero__title">{{ greeting }}, {{ display_name }}</h1>
                 <p class="swh-hero__lead">{% trans "Here is what is live on the website and what needs your attention." %}</p>
+                {% if occasion_now %}
+                    <p class="swh-hero__lead"><a href="{{ occasion_now.url }}" style="text-decoration: underline">{% blocktrans with name=occasion_now.name %}On the website now: {{ name }}{% endblocktrans %}</a> · {{ occasion_now.days }}</p>
+                {% endif %}
             </div>
             <div class="swh-hero__actions">
                 {% for a in quick_actions %}
